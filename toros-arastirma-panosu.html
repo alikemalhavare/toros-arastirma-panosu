@@ -146,6 +146,53 @@ tr.prow{cursor:pointer}tr.prow:hover td{background:#f6fbff}
 .ttv{color:#1a6aaa;font-weight:700}
 .grid32{grid-template-columns:minmax(0,1fr)}
 .grid2>*,.grid3>*{min-width:0}
+
+:root{--brand:#0f3b63;--brand2:#1c5d94;--accent:#e0a526}
+body{padding:0;background:#eef3f8;font-size:13px}
+#wrap{max-width:1240px;margin:18px auto;padding:0 0 18px;border:none;border-radius:14px;overflow:visible;box-shadow:0 6px 30px rgba(0,40,80,.10)}
+#head{background:linear-gradient(120deg,var(--brand) 0%,var(--brand2) 100%);color:#fff;border-radius:14px 14px 0 0;padding:26px 28px 22px;margin:0;align-items:center}
+#ttl{color:#fff;font-size:24px;letter-spacing:-.3px}
+#sub{color:#cfe2f3;font-size:13px;margin-top:6px;max-width:720px;line-height:1.5}
+#src{color:#cfe2f3;font-size:11.5px;line-height:1.8}
+#src b{color:#fff}
+.ux-badge{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:20px;padding:3px 12px;font-size:11.5px;font-weight:600;margin-top:10px}
+#uxbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:14px 28px;background:#f7fafd;border-bottom:1px solid #e3edf5;position:relative}
+#uxq{flex:1;min-width:220px;padding:11px 16px 11px 40px;border:1px solid #c9dbe9;border-radius:24px;font:inherit;font-size:14px;color:var(--ink);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236a8fa8' stroke-width='2.5' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E") no-repeat 15px center;outline:none}
+#uxq:focus{border-color:var(--brand2);box-shadow:0 0 0 3px rgba(28,93,148,.15)}
+#uxhelpbtn{padding:10px 16px;border-radius:24px;border:1px solid #c9dbe9;background:#fff;color:var(--brand2);font:inherit;font-weight:600;font-size:13px;cursor:pointer}
+#uxhelpbtn:hover{border-color:var(--brand2)}
+#uxres{position:absolute;left:28px;right:28px;top:62px;background:#fff;border:1px solid #c9dbe9;border-radius:12px;box-shadow:0 12px 30px rgba(0,40,80,.15);z-index:40;max-height:420px;overflow:auto;display:none}
+#uxres .it{padding:10px 16px;cursor:pointer;border-bottom:1px solid #eef4f8;font-size:13px;color:var(--ink)}
+#uxres .it:hover,#uxres .it.sel{background:#f0f6fc}
+#uxres .it small{display:block;color:#7a98ae;font-size:11.5px;margin-top:2px}
+#uxres .grp{padding:8px 16px 4px;font-size:10.5px;font-weight:700;color:#7a98ae;text-transform:uppercase;letter-spacing:.6px;background:#fafcfe}
+#uxhelp{display:none;margin:0 28px;padding:16px 20px;background:#fffaf0;border:1px solid #f1e0b5;border-radius:0 0 12px 12px;font-size:13px;line-height:1.7;color:#4a5a66}
+#uxhelp.on{display:block}
+#uxhelp ul{margin:6px 0 0 18px}
+nav{position:sticky;top:0;z-index:30;background:#fff;margin:0 0 18px;padding:0 22px;border-bottom:1px solid #e3edf5;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{padding:15px 16px;font-size:13.5px}
+nav a.on{color:var(--brand);border-bottom-color:var(--accent)}
+.view,#loading{padding:0 28px}
+@media(max-width:600px){#wrap{margin:0;border-radius:0}#head{border-radius:0;padding:20px 16px}#ttl{font-size:19px}#uxbar{padding:12px 16px}#uxres{left:16px;right:16px}.view,#loading{padding:0 12px}nav{padding:0 6px}nav a{padding:13px 11px;font-size:12.5px}#uxhelp{margin:0 12px}}
+.kpi{padding:14px 16px;border-radius:10px;background:#fff;box-shadow:0 1px 3px rgba(0,40,80,.05)}
+.kpi .lab{font-size:11px}.kpi .val{font-size:28px}.kpi .note{font-size:11.5px}
+.panel{border-radius:10px;background:#fff;padding:18px 18px 14px;box-shadow:0 1px 3px rgba(0,40,80,.05)}
+.panel-title{font-size:12.5px;color:var(--brand)}
+.panel-sub{font-size:11.5px;color:#7a98ae;line-height:1.5}
+table{font-size:12.5px}th{font-size:10.5px}.sm{font-size:11px}
+.chip{font-size:12px;padding:6px 13px}
+.row.na{display:none}
+#dims{grid-template-columns:repeat(var(--dimcols,3),1fr)}
+@media(max-width:780px){#dims{grid-template-columns:1fr}}
+.dim{border-radius:10px}
+.fbar input,.fbar select{font-size:12.5px;padding:9px 13px}
+.cnt{font-size:12px}
+#uxtop{position:fixed;right:18px;bottom:18px;width:44px;height:44px;border-radius:50%;border:none;background:var(--brand2);color:#fff;font-size:20px;cursor:pointer;box-shadow:0 4px 14px rgba(0,40,80,.25);opacity:0;pointer-events:none;transition:opacity .2s;z-index:50}
+#uxtop.on{opacity:1;pointer-events:auto}
+#uxfoot{margin:10px 28px 0;padding:18px 0 4px;border-top:1px solid #e3edf5;font-size:12px;color:#7a98ae;line-height:1.8;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+#uxfoot b{color:#4a6a80}
+@media(max-width:600px){#uxfoot{margin:10px 12px 0}#uxfoot div{text-align:left!important}#src{text-align:left}}
 </style>
 </head>
 <body>
@@ -153,16 +200,26 @@ tr.prow{cursor:pointer}tr.prow:hover td{background:#f6fbff}
   <div id="head">
     <div>
       <div id="ttl">Toros Üniversitesi — Araştırma Performansı</div>
-      <div id="sub">Yayınlar (2011 ve sonrası) ve TÜRKPATENT başvuruları · YÖK Araştırma Üniversitesi gösterge çerçevesine göre</div>
+      <div id="sub">Web of Science'ta indekslenen Toros Üniversitesi adresli yayınlar (2011–2026), atıflar, fakülte ve bölüm analizleri ile TÜRKPATENT başvuruları.</div><span class="ux-badge">Son güncelleme: 02.12.2026</span>
     </div>
     <div id="src">Yayın: Web of Science · Quartile: SCImago (SJR)<br>Patent: TÜRKPATENT Patent Araştırma<br>Veri tarihi: 02.12.2026</div>
   </div>
+  <div id="uxbar"><input id="uxq" type="search" autocomplete="off" placeholder="Akademisyen, bölüm veya yayın ara… (ör. Havare, Yazılım, beton)"><button id="uxhelpbtn" type="button">ℹ️ Nasıl kullanılır?</button><div id="uxres"></div></div>
+  <div id="uxhelp"><b>Bu pano ne gösterir?</b> Toros Üniversitesi adresiyle yayımlanmış ve Web of Science'ta indekslenen makaleleri, aldıkları atıfları ve üniversitenin patent başvurularını özetler.
+   <ul>
+    <li><b>Arama kutusu:</b> Bir akademisyenin ya da bölümün adını yazın; sonuca tıklayınca ayrıntılar açılır. Türkçe karakter kullanmanız gerekmez (Guleryuz = Güleryüz).</li>
+    <li><b>Sekmeler:</b> Genel Bakış özet göstergeleri, Yayınlar tüm makale listesini, Atıf h-indeks ve atıf analizlerini, Akademisyenler ve Fakülte ve Bölümler kişi/birim ayrıntılarını, Patentler başvuruları gösterir.</li>
+    <li><b>Grafikler etkileşimlidir:</b> Bir çubuğun ya da hücrenin üzerine gelince ayrıntı görünür; tıklayınca ilgili yayınlar listelenir.</li>
+    <li><b>Q1–Q4:</b> Derginin SCImago (SJR) dilimi; Q1 alanındaki en etkili %25 dergiler.</li>
+    <li>Yalnızca <b>Toros Üniversitesi adresli</b> yayınlar sayılır; kişisel atıf ve h-indeks değerleri bu nedenle genel değerlerden düşük olabilir. Hata fark ederseniz Ar-Ge Koordinatörlüğü'ne bildirin.</li>
+   </ul></div>
   <nav>
-    <a href="#genel" data-v="genel">Genel Bakış</a>
-    <a href="#yayinlar" data-v="yayinlar">Yayınlar</a>
-    <a href="#akademisyenler" data-v="akademisyenler">Akademisyenler</a>
-    <a href="#bolumler" data-v="bolumler">Fakülte ve Bölümler</a>
-    <a href="#patentler" data-v="patentler">Patentler</a>
+    <a href="#genel" data-v="genel">📊 Genel Bakış</a>
+    <a href="#yayinlar" data-v="yayinlar">📄 Yayınlar</a>
+    <a href="#atif" data-v="atif">📚 Atıf</a>
+    <a href="#akademisyenler" data-v="akademisyenler">👤 Akademisyenler</a>
+    <a href="#bolumler" data-v="bolumler">🏛 Fakülte ve Bölümler</a>
+    <a href="#patentler" data-v="patentler">💡 Patentler</a>
   </nav>
   <div id="loading">Yayın verisi yükleniyor…</div>
 
@@ -195,23 +252,6 @@ tr.prow{cursor:pointer}tr.prow:hover td{background:#f6fbff}
         <div class="panel-sub">Koyu hücre = daha çok yayın · tıkla: o fakülte ve yılın yayınları</div>
         <svg id="gheat"></svg>
       </div>
-    </div>
-    <div class="panel" id="atifp" style="margin-bottom:18px">
-      <div class="panel-title">📚 Atıf İndeksi</div>
-      <div class="panel-sub" id="atifs"></div>
-      <div id="atifk"></div>
-      <div class="grid2" style="margin-top:6px">
-        <div><div class="panel-title">Yayın yılına göre atıf</div><div class="panel-sub">Çubuk = o yıl yayımlanan makalelerin aldığı toplam atıf · tıkla: o yılın yayınları</div><svg id="atify"></svg></div>
-        <div><div class="panel-title">Fakültelere göre atıf</div><div id="atiff" style="overflow-x:auto"></div></div>
-      </div>
-      <div class="grid2" style="margin-top:14px">
-        <div><div class="panel-title">En çok atıf alan yayınlar</div><div id="atifpub"></div></div>
-        <div><div class="panel-title">Akademisyenler · h-indeks</div><div class="panel-sub">Yalnızca Toros adresli yayınlarından hesaplanır · tıkla: profil</div><div id="atifa" style="overflow-x:auto"></div></div>
-      </div>
-      <div style="margin-top:16px"><div class="panel-title">🏫 Bölümlere göre atıf</div>
-        <div class="panel-sub">Bölüm satırına tıkla: o bölümdeki akademisyenlerin yayın, atıf ve h-indeksleri · sütun başlığına tıkla: sırala</div>
-        <div class="fbar" style="margin-top:8px"><select id="atbf"></select><input type="search" id="atbq" placeholder="Bölüm veya akademisyen ara…"></div>
-        <div id="atifb" style="overflow-x:auto"></div></div>
     </div>
     <div class="grid2 grid32" style="margin-bottom:18px">
       <div class="panel">
@@ -284,6 +324,25 @@ tr.prow{cursor:pointer}tr.prow:hover td{background:#f6fbff}
   </section>
 
   <!-- AKADEMİSYENLER -->
+  <section class="view" id="v-atif">
+    <div class="panel" id="atifp" style="margin-bottom:18px">
+      <div class="panel-title">📚 Atıf İndeksi</div>
+      <div class="panel-sub" id="atifs"></div>
+      <div id="atifk"></div>
+      <div class="grid2" style="margin-top:6px">
+        <div><div class="panel-title">Yayın yılına göre atıf</div><div class="panel-sub">Çubuk = o yıl yayımlanan makalelerin aldığı toplam atıf · tıkla: o yılın yayınları</div><svg id="atify"></svg></div>
+        <div><div class="panel-title">Fakültelere göre atıf</div><div id="atiff" style="overflow-x:auto"></div></div>
+      </div>
+      <div class="grid2" style="margin-top:14px">
+        <div><div class="panel-title">En çok atıf alan yayınlar</div><div id="atifpub"></div></div>
+        <div><div class="panel-title">Akademisyenler · h-indeks</div><div class="panel-sub">Yalnızca Toros adresli yayınlarından hesaplanır · tıkla: profil</div><div id="atifa" style="overflow-x:auto"></div></div>
+      </div>
+      <div style="margin-top:16px"><div class="panel-title">🏫 Bölümlere göre atıf</div>
+        <div class="panel-sub">Bölüm satırına tıkla: o bölümdeki akademisyenlerin yayın, atıf ve h-indeksleri · sütun başlığına tıkla: sırala</div>
+        <div class="fbar" style="margin-top:8px"><select id="atbf"></select><input type="search" id="atbq" placeholder="Bölüm veya akademisyen ara…"></div>
+        <div id="atifb" style="overflow-x:auto"></div></div>
+    </div>
+  </section>
   <section class="view" id="v-akademisyenler">
     <div class="fbar">
       <input type="search" id="aq" placeholder="Akademisyen adı ara…">
@@ -358,7 +417,10 @@ tr.prow{cursor:pointer}tr.prow:hover td{background:#f6fbff}
       </div>
     </div>
   </section>
+  <div id="uxfoot"><div><b>Toros Üniversitesi Ar-Ge Koordinatörlüğü</b> · Araştırma Performansı Panosu<br>Son güncelleme: 02.12.2026</div>
+   <div style="text-align:right">Kaynaklar: Web of Science (yayın, atıf) · SCImago SJR (quartile) · TÜRKPATENT (patent) · OpenAlex, Crossref (tamamlayıcı)<br>Yalnızca Toros Üniversitesi adresli yayınlar sayılır.</div></div>
 </div>
+<button id="uxtop" type="button" aria-label="Başa dön">↑</button>
 
 <div id="ov"></div>
 <aside id="drawer"><div id="dhead"><button id="dclose" aria-label="Kapat">×</button><div id="dtitle"></div></div><div id="dbody"></div></aside>
@@ -1404,16 +1466,16 @@ async function load(){
 const inited={};
 function route(){
   if(typeof closeDrawer==='function')closeDrawer();
-  const v=(location.hash||'#genel').slice(1);const name=['genel','yayinlar','akademisyenler','bolumler','patentler'].includes(v)?v:'genel';
+  const v=(location.hash||'#genel').slice(1);const name=['genel','yayinlar','atif','akademisyenler','bolumler','patentler'].includes(v)?v:'genel';
   document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===name));
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+name));
-  if(!inited[name]){inited[name]=true;({genel:initGenel,yayinlar:initPubs,akademisyenler:initAcad,bolumler:initDept,patentler:initPatent})[name]();}
+  if(!inited[name]){inited[name]=true;({genel:initGenel,atif:()=>{drawAtif();drawAtifBolum();},yayinlar:initPubs,akademisyenler:initAcad,bolumler:initDept,patentler:initPatent})[name]();}
   else if(name==='patentler'){initBar();initRadar();renderAllP();}
   else redraw(name);
 }
 window.addEventListener('hashchange',route);
 
-function redraw(name){({genel:()=>{drawYears();drawFac();},yayinlar:renderPubs,akademisyenler:renderAcad,bolumler:renderDept,patentler:()=>{initBar();initRadar();renderAllP();}})[name]();}
+function redraw(name){({atif:()=>{drawAtif();drawAtifBolum();},genel:()=>{drawYears();drawFac();},yayinlar:renderPubs,akademisyenler:renderAcad,bolumler:renderDept,patentler:()=>{initBar();initRadar();renderAllP();}})[name]();}
 /* ════════ GENEL ════════ */
 function initGenel(){
   const tot=P.length,q=[0,0,0,0,0];P.forEach(p=>q[p[4]]++);
@@ -1426,7 +1488,7 @@ function initGenel(){
     ['Q1+Q2 yayın',fmt(q[1]+q[2]),`Quartile'ı olanların %${pct(q[1]+q[2],tot-q[0])}'i`,'yayinlar'],
     ['Yazar / akademisyen',fmt(A.length),`${fmt(D.length-1)} bölüm`,'akademisyenler'],
     ['Patent başvurusu',P_.length,`2025–2026: ${st.A7} başvuru`,'patentler'],
-    ['Tescilli patent',P_.filter(p=>p.st==='tescil').length,`+${P_.filter(p=>p.st==='dustu').length} tescil sonrası düşen · ${P_.filter(p=>p.st==='surecte').length} süreçte`,'patentler'],
+    (Object.keys(PD).length?['Tescilli patent',P_.filter(p=>p.st==='tescil').length,`+${P_.filter(p=>p.st==='dustu').length} tescil sonrası düşen · ${P_.filter(p=>p.st==='surecte').length} süreçte`,'patentler']:['Toplam atıf (WoS)',fmt(P.reduce((s,p)=>s+(p[6]||0),0)),'h-indeks '+hIdx(P.map(p=>p[6]||0))+' · Atıf sekmesi','atif']),
   ];
   $('gkpis').innerHTML=K.map(k=>`<div class="kpi click" onclick="location.hash='${k[3]}'"><div class="lab">${k[0]}</div><div class="val">${k[1]}</div><div class="note">${k[2]}</div></div>`).join('');
   const y2=P.filter(p=>p[1]===2025||p[1]===2026);
@@ -1445,6 +1507,9 @@ function initGenel(){
     ${row('C4 · Üniv.–iş dünyası patent',st.C4t,`Tescilli · ${st.C4} aday başvuru süreçte`)}
     ${row('C5 · Üniv.–üniv. patent',st.C5t,`Tescilli · ${st.C5} aday başvuru süreçte`)}
     ${row('C1–C3 · İş birlikli yayın oranları','—','Ortak yazar kurum bilgisi bu veri setinde yok',1)}</div>`;
+  if(!Object.keys(PD).length){document.querySelectorAll('#dims .row').forEach(r=>{if(/A8 ·|C4 ·|C5 ·/.test(r.textContent))r.classList.add('na');});}
+  document.querySelectorAll('#dims .dim').forEach(d=>{if(!d.querySelector('.row:not(.na)'))d.style.display='none';});
+  {const vis=[...document.querySelectorAll('#dims .dim')].filter(d=>d.style.display!=='none').length;$('dims').style.setProperty('--dimcols',vis||3);}
   drawYears();drawFac();
   const top=[...ASTAT].sort((a,b)=>b.n-a.n).slice(0,10);
   $('gtopA').innerHTML=`<table><tbody>${top.map((s,k)=>`<tr class="hov" onclick="openAcad(${s.i})"><td style="width:20px;color:var(--mute)">${k+1}</td><td><div class="nm">${esc(A[s.i][0])}</div><div class="sm">${esc(D[A[s.i][1]][0])}</div></td><td style="width:110px">${qbar(s.q)}</td><td class="num">${s.n}</td></tr>`).join('')}</tbody></table>`;
@@ -1474,7 +1539,7 @@ function kadStats(){
 }
 function drawKadro(){
   const box=$('gkadt');if(!box)return;const s=kadStats();
-  if(!s){box.innerHTML='<div class="sm" style="padding:10px 0">YÖK Akademik kadro listesi henüz eklenmedi. Liste eklendiğinde tablo ve grafik burada oluşur.</div>';$('gkadg').innerHTML='';$('gkadg').closest('.panel').style.display='none';return;}
+  if(!s){box.innerHTML='<div class="sm" style="padding:10px 0">YÖK Akademik kadro listesi henüz eklenmedi. Liste eklendiğinde tablo ve grafik burada oluşur.</div>';$('gkadg').innerHTML='';$('gkadg').closest('.panel').style.display='none';box.closest('.panel').style.display='none';return;}
   $('gkads').textContent=`YÖK Akademik kadrosu (${KAD.tarih.split('-').reverse().join('.')}, ${s.tot.oe} kişi) · öğretim elemanı = tüm akademik kadro · yayın = kadrodaki kişilerin 2011+ tekil yayınları · tıkla: yayınlar`;
   const f1=x=>x.toLocaleString('tr-TR',{minimumFractionDigits:1,maximumFractionDigits:1});
   const row=(r,b)=>`<tr${r.i>=0?` class="hov" onclick="goPubs({f:'${r.i}'})"`:''}${b?' style="background:#f6fbff"':''}><td style="min-width:170px"><div class="nm">${esc(r.ad)}</div><div class="sm">${KAD.U.map((u,k)=>r.u[k]?u+' '+r.u[k]:'').filter(Boolean).join(' · ')}</div></td><td class="num">${r.ou}</td><td class="num">${r.oe}</td><td class="num">${fmt(r.n)}</td><td class="num">${f1(r.pe)}</td><td class="num">${r.ou?f1(r.pu):'—'}</td><td class="num">${f1(r.pey)}</td></tr>`;
@@ -1510,7 +1575,7 @@ function drawKadroYil(){
    <li>İçinde bulunulan yıl (${Ys[j]}*) tamamlanmadı: bu yıl henüz yayını olmayan kişiler${KAD?' YÖK listesinde değilse':''} paydaya girmediğinden değer yanıltıcı olabilir.</li>
    <li>Toros adresiyle yayın yapmış lisansüstü öğrenciler ve misafir araştırmacılar akademisyenlerden ayırt edilemez; paydada yer alabilirler.</li>
    <li>Geçmiş yıllar için unvan bilgisi yoktur; bu tabloda öğretim üyesi / öğretim elemanı ayrımı yapılmaz (yalnızca bugünkü kadro tablosunda vardır).</li>
-   <li>Aylık YÖK Akademik listeleri biriktikçe (pipeline/yok/) geçmiş yılların kadrosu daha doğru hesaplanır.</li></ul>`;}
+   <li>Aylık YÖK Akademik listeleri biriktikçe (YÖK Akademik) geçmiş yılların kadrosu daha doğru hesaplanır.</li></ul>`;}
   /* çizgi grafik */
   const svg=$('gkyilg'),[W,H]=svgSize(svg,0.42,220,320),pad={t:14,r:24,b:24,l:44};
   const all=fac.filter(x=>!x.oth).concat([tot]),vis=all.filter(x=>!KYOFF.has(x.i));
@@ -1536,7 +1601,7 @@ function drawBolumSon(){
   const cy=new Date().getFullYear(),f1=x=>x.toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2});
   if(!KAD){
     const ys=KY?KY.yillar.filter(y=>KY.satir.some(r=>r.e&&r.e[KY.yillar.indexOf(y)])):[];
-    if(!ys.length){box.innerHTML='<div class="sm" style="padding:10px 0">Bu tablo için güncel kadronun tamamı (yayın yapmayanlar dahil) gerekir: YÖK Akademik kadro listesini pipeline/yok/ klasörüne koyun ya da birim sayılarını pipeline/kadro_sayilari.json dosyasına girin.</div>';$('gbsonf').innerHTML='';return;}
+    if(!ys.length){box.closest('.panel').style.display='none';box.innerHTML='<div class="sm" style="padding:10px 0">Bu tablo için güncel kadronun tamamı (yayın yapmayanlar dahil) gerekir: YÖK Akademik kadro listesini pipeline/yok/ klasörüne koyun ya da birim sayılarını pipeline/kadro_sayilari.json dosyasına girin.</div>';$('gbsonf').innerHTML='';return;}
     if(BSY===null||!ys.includes(BSY))BSY=ys[ys.length-1];
     $('gbsonf').innerHTML=`<span class="cnt">Yıl:</span>${ys.slice().reverse().map(y=>`<button class="chip${y===BSY?' active':''}" data-y="${y}">${y}${y>=cy?'*':''}</button>`).join('')}`;
     $('gbsonf').onclick=e=>{const y=+e.target.dataset.y;if(!y)return;BSY=y;drawBolumSon();};
@@ -1620,7 +1685,7 @@ function drawAtifBolum(){
   box.querySelectorAll('th[data-k]').forEach(t=>t.onclick=()=>{ATB.sort=t.dataset.k;drawAtifBolum();});
   box.querySelectorAll('tr[data-d]').forEach(t=>t.onclick=()=>{const d=+t.dataset.d;ATB.open.has(d)?ATB.open.delete(d):ATB.open.add(d);drawAtifBolum();});
 }
-function drawFac(){drawAtif();drawAtifBolum();drawKadro();drawKadroYil();drawBolumSon();
+function drawFac(){drawKadro();drawKadroYil();drawBolumSon();
   const top=[...FSTAT].filter(f=>f.ad!=='Diğer / Belirsiz').sort((a,b)=>b.n-a.n).slice(0,10);
   hbars($('gfac'),top.map(f=>({l:f.ad,q:f.q,tip:qTip(f.ad,'Tekil yayın 2011+',f.q),click:()=>goPubs({f:String(f.i)})})),{lw:190,max:30});
 }
@@ -1883,6 +1948,34 @@ window.openPatent=function(no){const d=PD[no],p=P_.find(x=>x.no===no);if(!d)retu
 /* ════════ BOOT ════════ */
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{const v=(location.hash||'#genel').slice(1)||'genel';if(inited[v])redraw(v);},150);});
 load().then(()=>{$('loading').remove();route();}).catch(e=>{$('loading').textContent='Yayın verisi yüklenemedi: '+e.message;});
+</script>
+<script>
+(function(){
+  const q=document.getElementById('uxq'),res=document.getElementById('uxres');let sel=-1,items=[];
+  document.getElementById('uxhelpbtn').onclick=()=>document.getElementById('uxhelp').classList.toggle('on');
+  const top=document.getElementById('uxtop');addEventListener('scroll',()=>top.classList.toggle('on',scrollY>600));top.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+  function hide(){res.style.display='none';sel=-1;}
+  function go(it){hide();q.blur();it.fn();}
+  function render(){
+    const v=trf(q.value).replace(/\s+/g,' ').trim();if(v.length<2||typeof A==='undefined'){hide();return;}
+    const ac=ASTAT.filter(s=>qmatch(A[s.i][0],v)).sort((a,b)=>b.n-a.n).slice(0,6);
+    const dp=DSTAT.filter(d=>d.set.size&&qmatch(d.ad+' '+F[d.f],v)).sort((a,b)=>b.n-a.n).slice(0,4);
+    let np=0;for(let i=0;i<P.length;i++)if(qmatch(P[i][0]+' '+(J[P[i][3]]||''),v))np++;
+    items=[];let h='';
+    if(ac.length){h+='<div class="grp">Akademisyenler</div>';ac.forEach(s=>{items.push({fn:()=>openAcad(s.i)});h+=`<div class="it" data-k="${items.length-1}">${esc(A[s.i][0])}<small>${esc(D[A[s.i][1]][0])} · ${s.n} yayın</small></div>`;});}
+    if(dp.length){h+='<div class="grp">Bölümler</div>';dp.forEach(d=>{items.push({fn:()=>{location.hash='bolumler';setTimeout(()=>openDept(d.i),50);}});h+=`<div class="it" data-k="${items.length-1}">${esc(d.ad)}<small>${esc(F[d.f])} · ${d.n} yayın</small></div>`;});}
+    items.push({fn:()=>{pubF.q=q.value;goPubs({q:q.value});setTimeout(()=>{const e=document.getElementById('pq');if(e)e.value=q.value;if(typeof renderPubs==='function')renderPubs();},60);}});
+    h+=`<div class="grp">Yayınlar</div><div class="it" data-k="${items.length-1}">“${esc(q.value)}” geçen yayınları listele<small>${np} yayın başlığı/dergi eşleşiyor · yazar adları da aranır</small></div>`;
+    res.innerHTML=h;res.style.display='block';sel=-1;
+    res.querySelectorAll('.it').forEach(e=>e.onclick=()=>go(items[+e.dataset.k]));
+  }
+  q.addEventListener('input',render);q.addEventListener('focus',render);
+  q.addEventListener('keydown',e=>{const els=[...res.querySelectorAll('.it')];if(!els.length)return;
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();sel=(sel+(e.key==='ArrowDown'?1:-1)+els.length)%els.length;els.forEach((x,k)=>x.classList.toggle('sel',k===sel));}
+    else if(e.key==='Enter'){e.preventDefault();go(items[sel>=0?+els[sel].dataset.k:+els[0].dataset.k]);}
+    else if(e.key==='Escape')hide();});
+  document.addEventListener('click',e=>{if(!e.target.closest('#uxbar'))hide();});
+})();
 </script>
 </body>
 </html>
