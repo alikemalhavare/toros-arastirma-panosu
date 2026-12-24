@@ -152,6 +152,7 @@ body{padding:0;background:#eef3f8;font-size:13px}
 #wrap{max-width:1240px;margin:18px auto;padding:0 0 18px;border:none;border-radius:14px;overflow:visible;box-shadow:0 6px 30px rgba(0,40,80,.10)}
 #head{background:linear-gradient(120deg,var(--brand) 0%,var(--brand2) 100%);color:#fff;border-radius:14px 14px 0 0;padding:26px 28px 22px;margin:0;align-items:center}
 #ttl{color:#fff;font-size:24px;letter-spacing:-.3px}
+.pager select{border:1px solid #cddde8;background:#fff;border-radius:16px;padding:4px 10px;font-family:inherit;font-size:12px;color:var(--blue);cursor:pointer}
 #ttl{cursor:pointer;width:fit-content;max-width:100%}#ttl:hover{text-decoration:underline;text-underline-offset:4px}#ttl:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:4px}
 #sub{color:#cfe2f3;font-size:13px;margin-top:6px;max-width:720px;line-height:1.5}
 #src{color:#cfe2f3;font-size:11.5px;line-height:1.8}
@@ -446,8 +447,9 @@ const qbadge=q=>`<span class="qb q${q}">${q?QL[q]:'—'}</span>`;
 function qbar(arr){const t=arr.reduce((a,b)=>a+b,0)||1;return `<div class="qbar">${[1,2,3,4,0].map(q=>`<i style="width:${arr[q]/t*100}%;background:${QHEX[q]}"></i>`).join('')}</div>`;}
 function tip(ev,html){const t=$('tt');t.innerHTML=html;t.style.display='block';let l=ev.clientX+14,tp=ev.clientY-10;if(l+240>innerWidth)l=ev.clientX-245;if(tp+170>innerHeight)tp=ev.clientY-175;t.style.left=l+'px';t.style.top=tp+'px';}
 function hideTip(){$('tt').style.display='none';}
-function pager(el,page,total,per,cb){const n=Math.max(1,Math.ceil(total/per));el.innerHTML='';
+function pager(el,page,total,per,cb,sel){const n=Math.max(1,Math.ceil(total/per));el.innerHTML='';
   const b=(t,p,dis)=>{const x=document.createElement('button');x.textContent=t;x.disabled=dis;x.onclick=()=>cb(p);el.appendChild(x);};
+  if(sel){const s=document.createElement('span');s.append('Sayfa ');const o=document.createElement('select');o.setAttribute('aria-label','Sayfa seç');for(let i=0;i<n;i++){const op=document.createElement('option');op.value=i;op.textContent=i+1;if(i===page)op.selected=true;o.appendChild(op);}o.onchange=()=>cb(+o.value);s.appendChild(o);s.append(` / ${n} · ${fmt(total)} kayıt`);el.appendChild(s);return;}
   b('‹ Önceki',page-1,page<=0);const s=document.createElement('span');s.textContent=`Sayfa ${page+1} / ${n} · ${fmt(total)} kayıt`;el.appendChild(s);b('Sonraki ›',page+1,page>=n-1);}
 function fillSelect(sel,opts,first){sel.innerHTML=`<option value="">${first}</option>`+opts.map(([v,l])=>`<option value="${v}">${esc(l)}</option>`).join('');}
 
@@ -1771,7 +1773,7 @@ function renderAcad(){
   const per=30,pg=Math.min(acF.page,Math.max(0,Math.ceil(L.length/per)-1));acF.page=pg;
   $('atb').innerHTML=L.slice(pg*per,pg*per+per).map(s=>{const a=A[s.i];return `<tr class="hov" onclick="openAcad(${s.i})"><td><div class="nm">${esc(a[0])}</div>${a[2]?`<div class="sm">ORCID ${esc(a[2])}</div>`:''}</td><td><div>${esc(D[a[1]][0])}</div><div class="sm">${esc(F[D[a[1]][1]])}</div></td><td class="num">${s.n}</td><td class="num">${s.q[1]}</td><td class="num">%${s.q12}</td><td style="width:120px">${qbar(s.q)}</td></tr>`;}).join('');
   document.querySelectorAll('#v-akademisyenler th.s').forEach(th=>{th.textContent=th.textContent.replace(/ [↑↓]$/,'')+(th.dataset.s===acF.s?(acF.asc?' ↑':' ↓'):'');});
-  pager($('apg'),pg,L.length,per,p=>{acF.page=p;renderAcad();$('v-akademisyenler').scrollIntoView({behavior:'smooth'});});
+  pager($('apg'),pg,L.length,per,p=>{acF.page=p;renderAcad();$('v-akademisyenler').scrollIntoView({behavior:'smooth'});},true);
 }
 
 /* ════════ BÖLÜMLER ════════ */
