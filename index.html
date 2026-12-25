@@ -1529,8 +1529,8 @@ let TDOM=[0,100];
 function treemap(svg,items,onClick){const[W,H]=svgSize(svg,0.5,300,460);let cs=items.filter(it=>it.v>=100).map(it=>it.c);if(cs.length<4)cs=items.filter(it=>it.v>=20).map(it=>it.c);TDOM=cs.length?[Math.floor(Math.min(...cs)/5)*5,Math.ceil(Math.max(...cs)/5)*5]:[0,100];if(TDOM[1]-TDOM[0]<10)TDOM=[Math.max(0,TDOM[0]-5),Math.min(100,TDOM[1]+5)];
   const rects=squarify(items.filter(it=>it.v>0).sort((a,b)=>b.v-a.v),0,0,W,H);
   rects.forEach(r=>{const t=Math.max(0,Math.min(1,(r.c-TDOM[0])/(TDOM[1]-TDOM[0])));const si=1+Math.round(t*(SEQ.length-2));
-    const g=mk('g',{style:'cursor:pointer'});g.appendChild(mk('rect',{x:r.x+1,y:r.y+1,width:Math.max(0,r.w-2),height:Math.max(0,r.h-2),rx:4,fill:SEQ[si]}));
-    const ink=si>=4?'#fff':'#1a3a52';
+    const g=mk('g',{style:'cursor:pointer'});g.appendChild(mk('rect',{x:r.x+1,y:r.y+1,width:Math.max(0,r.w-2),height:Math.max(0,r.h-2),rx:4,fill:r.col||SEQ[si]}));
+    const ink=r.ink||(si>=4?'#fff':'#1a3a52');
     if(r.w>56&&r.h>30){const maxc=Math.floor((r.w-12)/5.6);const lab=r.l.length>maxc?r.l.slice(0,maxc-1)+'…':r.l;
       const t1=mk('text',{x:r.x+7,y:r.y+16,'font-size':10,'font-weight':700,fill:ink,'font-family':"'Open Sans',sans-serif"});t1.textContent=lab;g.appendChild(t1);
       if(r.h>44){const t2=mk('text',{x:r.x+7,y:r.y+30,'font-size':9,fill:ink,opacity:.85,'font-family':"'Open Sans',sans-serif"});t2.textContent=`${fmt(r.v)} yayın · %${r.c}`;g.appendChild(t2);}}
@@ -1888,15 +1888,18 @@ function renderDept(){
 function drawTree(){
   const ql=dF.q.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
   if(dF.f===''){
-    $('tcrumb').textContent='Tüm fakülteler';$('tsub').textContent='Kutu büyüklüğü = yayın sayısı, renk = Q1+Q2 oranı (koyu = daha yüksek) · bölümü belirsiz yayınlar hariç · fakülteye tıkla: bölümlerini aç';
-    treemap($('tmap'),FSTAT.filter(f=>f.ad!=='Diğer / Belirsiz').map(f=>({l:f.ad,v:f.n,c:q12of(f.q),fi:f.i,tip:qTip(f.ad,'Fakülte · tıkla: bölümler',f.q)})),r=>{dF.f=String(r.fi);$('df').value=dF.f;dF.page=0;renderDept();});
+    $('tcrumb').textContent='Tüm fakülteler';$('tsub').textContent='Kutu büyüklüğü = yayın sayısı, renk = fakülte, % = Q1+Q2 oranı · bölümü belirsiz yayınlar hariç · fakülteye tıkla: bölümlerini aç';
+    const FC=[['#0072B2','#fff'],['#D55E00','#fff'],['#009E73','#fff'],['#E69F00','#14213d'],['#CC79A7','#14213d'],['#56B4E9','#14213d'],['#F0E442','#14213d'],['#332288','#fff']];
+    const fl=FSTAT.filter(f=>f.ad!=='Diğer / Belirsiz'&&f.n).sort((a,b)=>b.n-a.n);
+    treemap($('tmap'),fl.map((f,k)=>({col:FC[k%FC.length][0],ink:FC[k%FC.length][1],l:f.ad,v:f.n,c:q12of(f.q),fi:f.i,tip:qTip(f.ad,'Fakülte · tıkla: bölümler',f.q)})),r=>{dF.f=String(r.fi);$('df').value=dF.f;dF.page=0;renderDept();});
   }else{
     const f=+dF.f;$('tcrumb').innerHTML=`<a href="javascript:void 0" id="tback" style="color:var(--blue);text-decoration:none">Tüm fakülteler</a> › ${esc(F[f])}`;
     $('tback').onclick=()=>{dF.f='';$('df').value='';dF.page=0;renderDept();};
     $('tsub').textContent='Kutu büyüklüğü = yayın sayısı, renk = Q1+Q2 oranı · bölüme tıkla: ayrıntı';
     treemap($('tmap'),DSTAT.filter(d=>d.f===f&&(!ql||d.ad.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').replace(/[^a-z0-9 ]/g,' ').includes(ql))).map(d=>({l:d.ad,v:d.n,c:d.q12,di:d.i,tip:qTip(d.ad,`${d.na} yazar · tıkla: ayrıntı`,d.q)})),r=>openDept(r.di));
   }
-  seqLegend($('tleg'),'Renk: Q1+Q2 oranı (quartile\'lı yayınlar içinde)');
+  if(dF.f==='')$('tleg').innerHTML='<span style="display:flex;gap:6px 14px;flex-wrap:wrap">'+FSTAT.filter(f=>f.ad!=='Diğer / Belirsiz'&&f.n).sort((a,b)=>b.n-a.n).map((f,k)=>`<span><i style="background:${['#0072B2','#D55E00','#009E73','#E69F00','#CC79A7','#56B4E9','#F0E442','#332288'][k%8]}"></i>${esc(f.ad)}</span>`).join('')+'</span>';
+  else seqLegend($('tleg'),'Renk: Q1+Q2 oranı (quartile\'lı yayınlar içinde)');
 }
 /* ════════ DRAWER ════════ */
 function openDrawer(title,body){$('dtitle').innerHTML=title;$('dbody').innerHTML=body;$('dbody').scrollTop=0;$('drawer').classList.add('on');$('ov').classList.add('on');}
